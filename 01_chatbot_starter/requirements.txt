@@ -1,0 +1,1 @@
+# Für dieses Minimalbeispiel sind keine externen Pakete nötig.
