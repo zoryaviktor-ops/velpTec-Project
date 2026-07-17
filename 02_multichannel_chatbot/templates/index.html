@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Channel Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background:#f5f5f5; color:#222; }
+    .container { max-width: 840px; margin: 0 auto; background:#fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+    h1 { margin-top: 0; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    form, .chatbox { border:1px solid #ddd; border-radius: 10px; padding: 1rem; background:#fafafa; }
+    input, button { width:100%; padding:.75rem; margin:.4rem 0; }
+    button { background:#0b6; color:white; border:none; border-radius:8px; cursor:pointer; }
+    #messages { min-height: 180px; padding:.5rem; background:white; border:1px solid #ddd; border-radius:8px; overflow:auto; }
+    .msg { margin:.4rem 0; }
+    .bot { color:#0a5; }
+    .user { color:#333; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Multi-Channel Chatbot</h1>
+    <p>Dieser Bot beantwortet Wetteranfragen und bestätigt fiktive Terminbuchungen.</p>
+
+    <div class="grid">
+      <form id="weather-form">
+        <h2>Wetteranfrage</h2>
+        <input type="text" id="city" placeholder="Stadt, z. B. Berlin" required>
+        <button type="submit">Wetter abrufen</button>
+      </form>
+
+      <form id="booking-form">
+        <h2>Terminbuchung</h2>
+        <input type="text" id="date" placeholder="Datum, z. B. 20.07.2026" required>
+        <input type="text" id="time" placeholder="Uhrzeit, z. B. 10:00" required>
+        <button type="submit">Termin buchen</button>
+      </form>
+    </div>
+
+    <div class="chatbox" style="margin-top: 1rem;">
+      <h2>Chat</h2>
+      <div id="messages"><div class="msg bot">Bot: Hallo! Nutzen Sie das Wetter- oder Terminformular oder senden Sie /wetter [Stadt] bzw. /termin [Datum] [Zeit].</div></div>
+      <form id="chat-form">
+        <input type="text" id="chat-input" placeholder="Nachricht eingeben, z. B. /wetter Hamburg">
+        <button type="submit">Senden</button>
+      </form>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
