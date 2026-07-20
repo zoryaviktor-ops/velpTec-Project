@@ -1,0 +1,36 @@
+{
+  "run_data_prep": true,
+  "run_dataset_split": true,
+  "run_model_build": true,
+  "run_training": true,
+  "run_evaluation": true,
+
+  "paths": {
+    "raw_data_dir": "data/raw",
+    "processed_data_dir": "data/processed"
+  },
+
+  "dataset": {
+    "image_rows": 28,
+    "image_cols": 28,
+    "flatten_for_training": true,
+    "save_2d_images": true
+  },
+
+  "model": {
+    "input_size": 784,
+    "hidden_size": 64,
+    "output_size": 10,
+    "learning_rate": 0.1,
+    "random_seed": 42,
+    "loss_function": "mse",
+    "model_file_name": "initial_model.npz"
+  },
+
+  "training": {
+    "subset_size": 5000,
+    "epochs": 20,
+    "use_subset": false,
+    "trained_model_file_name": "trained_model.npz"
+  }
+}
